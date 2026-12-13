@@ -31,10 +31,78 @@ const CONFIG = {
   const $ = s => document.querySelector(s);
   const form = $('#leadForm');
   const rowsEl = $('#rows');
-  const fields = ['name','title','company','industry','area','phone','email','notes'];
-  const PRIORITY = { Hot: { days:1, icon:'fa-solid fa-fire',  label:'Call within 24h' },
-                     Warm:{ days:2, icon:'fa-solid fa-bolt',  label:'Call within 48h' },
-                     Cold:{ days:7, icon:'fa-regular fa-snowflake', label:'Routine follow-up' } };
+  const fields = ['name','title','company','industry','industryOther','area','areaOther','phone','email','interest','interestOther','notes'];
+
+  /* ---------- Premium dropdown: wraps a native <select> (kept for form values) ---------- */
+  const DD = new Map();
+  function ddEnhance(sel){
+    if(DD.has(sel)) return DD.get(sel);
+    const dd = document.createElement('div'); dd.className = 'dd';
+    dd.innerHTML = '<button type="button" class="dd-btn" aria-haspopup="listbox" aria-expanded="false"><span class="dd-val"></span><span class="dd-chev"><i class="fa-solid fa-chevron-down"></i></span></button><div class="dd-menu" role="listbox"></div>';
+    sel.classList.add('dd-native'); sel.tabIndex = -1;
+    sel.insertAdjacentElement('afterend', dd);
+    const btn = dd.firstElementChild, menu = dd.lastElementChild;
+    const api = { dd, btn, menu, sel, refresh, open, close };
+    function refresh(){
+      const o = sel.selectedOptions[0];
+      const val = btn.firstElementChild;
+      if(!o || !o.value){ val.className = 'dd-val placeholder'; val.textContent = (sel.options[0] && !sel.options[0].value) ? sel.options[0].textContent : 'Select…'; }
+      else { val.className = 'dd-val'; val.innerHTML = esc(o.textContent) + (o.dataset.ar ? '<span class="ar">' + esc(o.dataset.ar) + '</span>' : ''); }
+    }
+    function build(){
+      menu.innerHTML = [...sel.options].filter(o => o.value).map(o =>
+        `<div class="dd-opt${o.selected?' selected':''}${o.dataset.other?' other':''}" role="option" tabindex="-1" data-value="${esc(o.value)}" aria-selected="${o.selected}">
+           <span class="dot"></span><span class="t">${esc(o.textContent)}</span>${o.dataset.ar?`<span class="ar">${esc(o.dataset.ar)}</span>`:''}<span class="ck"><i class="fa-solid fa-check"></i></span></div>`).join('');
+    }
+    function open(){
+      if(dd.classList.contains('open')) return;
+      DD.forEach(x => x !== api && x.close());
+      build();
+      const r = btn.getBoundingClientRect();
+      dd.classList.toggle('up', window.innerHeight - r.bottom < 320 && r.top > 320);
+      dd.classList.add('open'); btn.setAttribute('aria-expanded','true');
+      const cur = menu.querySelector('.selected') || menu.firstElementChild;
+      if(cur){ cur.classList.add('active'); cur.scrollIntoView({block:'nearest'}); }
+    }
+    function close(focusBtn){
+      if(!dd.classList.contains('open')) return;
+      dd.classList.remove('open'); btn.setAttribute('aria-expanded','false');
+      if(focusBtn) btn.focus();
+    }
+    function choose(opt){
+      sel.value = opt.dataset.value; refresh(); close(true);
+      sel.dispatchEvent(new Event('change', { bubbles:true }));
+    }
+    btn.addEventListener('click', ()=> dd.classList.contains('open') ? close() : open());
+    btn.addEventListener('keydown', e => {
+      if(['ArrowDown','ArrowUp',' ','Enter'].includes(e.key)){ e.preventDefault(); open(); (menu.querySelector('.active') || menu.firstElementChild)?.focus(); }
+    });
+    menu.addEventListener('click', e => { const o = e.target.closest('.dd-opt'); if(o) choose(o); });
+    menu.addEventListener('mousemove', e => { const o = e.target.closest('.dd-opt'); if(o && !o.classList.contains('active')){ menu.querySelectorAll('.active').forEach(x => x.classList.remove('active')); o.classList.add('active'); } });
+    menu.addEventListener('keydown', e => {
+      const opts = [...menu.children]; let i = opts.indexOf(document.activeElement);
+      if(e.key === 'ArrowDown'){ e.preventDefault(); i = Math.min(opts.length-1, i+1); }
+      else if(e.key === 'ArrowUp'){ e.preventDefault(); i = Math.max(0, i-1); }
+      else if(e.key === 'Home'){ e.preventDefault(); i = 0; } else if(e.key === 'End'){ e.preventDefault(); i = opts.length-1; }
+      else if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); if(i >= 0) choose(opts[i]); return; }
+      else if(e.key === 'Escape'){ e.preventDefault(); close(true); return; }
+      else if(e.key === 'Tab'){ close(); return; }
+      else if(e.key.length === 1){ const k = e.key.toLowerCase(); const j = opts.findIndex((o, idx) => idx > i && o.textContent.trim().toLowerCase().startsWith(k)); i = j >= 0 ? j : opts.findIndex(o => o.textContent.trim().toLowerCase().startsWith(k)); if(i < 0) return; }
+      else return;
+      opts.forEach(o => o.classList.remove('active')); opts[i].classList.add('active'); opts[i].focus();
+    });
+    document.addEventListener('pointerdown', e => { if(!dd.contains(e.target)) close(); });
+    refresh();
+    DD.set(sel, api);
+    return api;
+  }
+  const ddRefresh = sel => DD.get(sel)?.refresh();
+  document.querySelectorAll('#leadForm select, #engineerSelect').forEach(ddEnhance);
+  // Stored/sent as Hot / Warm / Cold (the Google Sheet works with those); shown on screen only as the letters V / I / C
+  const PRIORITY = { Hot: { days:1, code:'V', label:'Follow-up in 1 day' },
+                     Warm:{ days:2, code:'I', label:'Follow-up in 2 days' },
+                     Cold:{ days:7, code:'C', label:'Follow-up in 7 days' } };
+  const prCode = p => (PRIORITY[p] || PRIORITY.Cold).code;
 
   /* ---------- Storage ---------- */
   function load(){
@@ -112,8 +180,9 @@ const CONFIG = {
       else { engSelect.value = '__other'; engOther.value = engineer; }
     }
     engOther.parentElement.style.display = engSelect.value === '__other' ? 'block' : 'none';
+    ddRefresh(engSelect);
     engModal.classList.add('open');
-    setTimeout(()=> (engSelect.value === '__other' ? engOther : engSelect).focus(), 50);
+    setTimeout(()=> (engSelect.value === '__other' ? engOther : DD.get(engSelect).btn).focus(), 50);
   }
   engSelect.addEventListener('change', ()=>{
     const other = engSelect.value === '__other';
@@ -123,7 +192,7 @@ const CONFIG = {
   $('#engineerForm').addEventListener('submit', e => {
     e.preventDefault();
     const v = engSelect.value === '__other' ? engOther.value.trim() : engSelect.value;
-    if(!v){ engSelect.classList.add('shake'); setTimeout(()=> engSelect.classList.remove('shake'), 500); return; }
+    if(!v){ const dd = DD.get(engSelect).dd; dd.classList.add('shake'); setTimeout(()=> dd.classList.remove('shake'), 500); return; }
     engineer = v.slice(0, 60);
     localStorage.setItem(ENGINEER_KEY, engineer);
     engModal.classList.remove('open');
@@ -139,6 +208,10 @@ const CONFIG = {
     name:    v => v.trim().length >= 2,
     company: v => v.trim().length >= 2,
     area:    v => !!v,
+    areaOther: v => form.elements.area.value !== 'Other' || v.trim().length >= 2,
+    industryOther: v => form.elements.industry.value !== 'Other' || v.trim().length >= 2,
+    interest: v => !!v,
+    interestOther: v => form.elements.interest.value !== 'Other' || v.trim().length >= 2,
     phone:   v => { const d = digits(v); return d.length >= 8 && d.length <= 15 && /^[\d\s+()-]+$/.test(v.trim()); },
     email:   v => !v.trim() || /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()),
     priority:v => !!PRIORITY[v],
@@ -164,9 +237,16 @@ const CONFIG = {
   fields.forEach(n => {
     const el = form.elements[n]; if(!el) return;
     el.addEventListener('input', ()=>{ if(el.closest('.field').classList.contains('invalid')) validateField(n); if(n==='phone') checkDup(); });
-    el.addEventListener('change', ()=>{ if(n==='area') validateField(n); });
+    el.addEventListener('change', ()=>{ if(n==='area' || n==='interest' || n==='industry'){ validateField(n); toggleOther(n); } });
     el.addEventListener('blur', ()=>{ if(el.value.trim()) validateField(n); });
   });
+  // "Other" in Area / Interest reveals a free-text box
+  function toggleOther(n){
+    const other = n + 'Other', show = form.elements[n].value === 'Other';
+    const f = form.querySelector(`[data-field="${other}"]`);
+    f.hidden = !show;
+    if(show) form.elements[other].focus(); else { form.elements[other].value = ''; f.classList.remove('invalid'); }
+  }
   function checkDup(){
     const d = digits(form.elements.phone.value);
     $('#dupHint').classList.toggle('show', d.length >= 8 && leads.some(l => digits(l.phone) === d));
@@ -183,11 +263,12 @@ const CONFIG = {
       name: form.elements.name.value.trim(),
       title: form.elements.title.value.trim(),
       company: form.elements.company.value.trim(),
-      industry: form.elements.industry.value.trim(),
-      area: form.elements.area.value,
+      industry: form.elements.industry.value === 'Other' ? form.elements.industryOther.value.trim() : form.elements.industry.value,
+      area: form.elements.area.value === 'Other' ? form.elements.areaOther.value.trim() : form.elements.area.value,
       phone: form.elements.phone.value.trim(),
       email: form.elements.email.value.trim().toLowerCase(),
       priority: form.elements.priority.value,
+      interest: form.elements.interest.value === 'Other' ? form.elements.interestOther.value.trim() : form.elements.interest.value,
       notes: form.elements.notes.value.trim(),
       engineer,
       timestamp: now.toISOString(),
@@ -197,7 +278,7 @@ const CONFIG = {
     persist();
     render(lead.id);
     resetForm();
-    toast('success','Visitor saved', `${lead.name} · ${lead.company} · ${lead.priority} lead`);
+    toast('success','Visitor saved', `${lead.name} · ${lead.company} · ${prCode(lead.priority)}`);
     const st = $('#statTotal'); st.classList.remove('bump'); void st.offsetWidth; st.classList.add('bump');
     syncPending();
   });
@@ -205,6 +286,10 @@ const CONFIG = {
   function resetForm(){
     form.reset();
     form.elements.area.selectedIndex = 0;
+    form.elements.interest.selectedIndex = 0;
+    form.elements.industry.selectedIndex = 0;
+    toggleOther('area'); toggleOther('interest'); toggleOther('industry');
+    form.querySelectorAll('select').forEach(ddRefresh);
     form.querySelectorAll('.field.invalid').forEach(f => f.classList.remove('invalid'));
     $('#dupHint').classList.remove('show');
     form.elements.name.focus();
@@ -218,7 +303,7 @@ const CONFIG = {
     return {
       token: CONFIG.TOKEN, id: l.id, name: l.name, title: l.title, company: l.company, industry: l.industry,
       area: l.area, phone: l.phone, email: l.email, engineer: l.engineer,
-      priority: l.priority || 'Cold', notes: l.notes || '',
+      priority: l.priority || 'Cold', interest: l.interest || '', notes: l.notes || '',
       t: { y: d.getFullYear(), m: d.getMonth()+1, d: d.getDate(), hh: d.getHours(), mm: d.getMinutes() },
       iso: l.timestamp,
     };
@@ -281,7 +366,7 @@ const CONFIG = {
     if(!q) return leads;
     const qd = q.replace(/\D/g,'');
     return leads.filter(l =>
-      [l.name,l.title,l.company,l.industry,l.area,l.email,l.engineer,l.priority,l.notes].some(v => (v||'').toLowerCase().includes(q)) ||
+      [l.name,l.title,l.company,l.industry,l.area,l.email,l.engineer,l.priority,prCode(l.priority),l.interest,l.notes].some(v => (v||'').toLowerCase().includes(q)) ||
       (qd && digits(l.phone).includes(qd))
     );
   }
@@ -292,7 +377,7 @@ const CONFIG = {
   }
   function priorityPill(l){
     const p = PRIORITY[l.priority] ? l.priority : 'Cold';
-    return `<span class="pr ${p.toLowerCase()}" title="${PRIORITY[p].label} · due ${fmtDate(dueDate(l.timestamp, p))}"><i class="${PRIORITY[p].icon}"></i> ${p}</span>`;
+    return `<span class="pr ${p.toLowerCase()}" title="${PRIORITY[p].label} · due ${fmtDate(dueDate(l.timestamp, p))}">${PRIORITY[p].code}</span>`;
   }
   function render(highlightId){
     const list = filtered();
@@ -316,7 +401,7 @@ const CONFIG = {
         <td>${priorityPill(l)}</td>
         <td><span class="pill">${esc(l.area)}</span></td>
         <td class="mono"><a href="tel:${esc(normPhone(l.phone))}">${esc(l.phone)}</a>${l.email?`<div class="sub"><a href="mailto:${esc(l.email)}">${esc(l.email)}</a></div>`:''}</td>
-        <td>${l.notes?`<div class="note" title="${esc(l.notes)}">${esc(l.notes)}</div>`:'<span class="sub">—</span>'}</td>
+        <td>${l.interest?`<div><span class="interest">${esc(l.interest)}</span></div>`:''}${l.notes?`<div class="note" title="${esc(l.notes)}">${esc(l.notes)}</div>`:(l.interest?'':'<span class="sub">—</span>')}</td>
         <td class="mono">${fmtDate(l.timestamp)}<div class="sub">${fmtTime(l.timestamp)} · ${esc(l.engineer||'')}</div></td>
         <td style="text-align:center">${syncIcon(l)}</td>
       </tr>`).join('');
@@ -376,7 +461,7 @@ const CONFIG = {
       '#': i+1, 'Date': fmtDate(l.timestamp), 'Time': fmtTime(l.timestamp),
       'Customer Name': l.name, 'Title': l.title, 'Company': l.company, 'Industry': l.industry,
       'Area': l.area, 'Priority': l.priority || 'Cold', 'Phone No.': l.phone, 'Email': l.email,
-      'Notes': l.notes || '', 'Engineer': l.engineer, 'Follow-up Due': fmtDate(dueDate(l.timestamp, l.priority)),
+      'Interest': l.interest || '', 'Notes': l.notes || '', 'Engineer': l.engineer, 'Follow-up Due': fmtDate(dueDate(l.timestamp, l.priority)),
       'Sheet Status': l.sync === 'synced' ? 'Synced' : l.sync === 'error' ? 'Rejected' : 'Pending',
     }));
   }

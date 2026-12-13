@@ -99,7 +99,7 @@ body::after{width:380px;height:380px;bottom:-160px;left:-140px;border-color:rgba
 .logo{display:flex;align-items:center;min-height:56px}
 .logo img{height:56px;width:auto;max-width:220px;object-fit:contain;display:block}
 .logo.right{justify-content:flex-end}
-.logo.right img{height:40px}
+.logo.right img{height:46px}
 .brand-center{text-align:center}
 .brand-center h1{
   font-family:var(--font-head);font-weight:700;font-size:1.15rem;color:var(--brand);
@@ -190,6 +190,60 @@ label .opt{color:var(--muted);font-weight:500;font-size:.75rem}
 }
 .seg-opt input{position:absolute;opacity:0;width:0;height:0}
 .seg-ic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-size:1rem;flex-shrink:0;background:#EEF2F6;color:var(--muted);transition:all .2s}
+.field[hidden]{display:none}
+
+/* ---------- Premium dropdown (replaces native <select>) ---------- */
+.control select.dd-native{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none;z-index:-1}
+.dd{position:relative}
+.dd-btn{
+  width:100%;height:54px;padding:0 2.8rem 0 2.9rem;display:flex;align-items:center;gap:.5rem;text-align:left;
+  font:inherit;font-size:1rem;color:var(--slate);cursor:pointer;
+  background:#FBFDFE;border:1.5px solid var(--line);border-radius:14px;outline:none;
+  transition:border-color .2s,box-shadow .2s,background .2s;
+}
+.dd-btn:hover{border-color:#CBD5E1;background:#fff}
+.dd-btn:focus-visible,.dd.open .dd-btn{border-color:var(--brand);background:#fff;box-shadow:0 0 0 4px rgba(0,111,143,.14)}
+.dd:focus-within ~ .i,.dd.open ~ .i{color:var(--brand)}
+.dd-val{flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-weight:500}
+.dd-val.placeholder{color:#A0AEC0;font-weight:400}
+.dd-val .ar{font-family:var(--font-ar);font-size:.8rem;color:var(--muted);margin-left:.5rem;font-weight:500}
+.dd-chev{
+  position:absolute;right:1rem;top:50%;width:26px;height:26px;margin-top:-13px;border-radius:8px;
+  display:grid;place-items:center;font-size:.7rem;color:var(--brand);background:var(--brand-tint);transition:transform .25s,background .2s,color .2s;
+}
+.dd.open .dd-chev{transform:rotate(180deg);background:var(--brand);color:#fff}
+.dd-menu{
+  position:absolute;left:0;right:0;top:calc(100% + 8px);z-index:60;display:none;
+  padding:.4rem;max-height:300px;overflow:auto;overscroll-behavior:contain;
+  background:#fff;border:1px solid var(--line);border-radius:16px;
+  box-shadow:0 20px 50px -18px rgba(0,111,143,.35),0 8px 24px -8px rgba(15,23,42,.14);
+}
+.dd-menu::before{content:"";position:absolute;left:1rem;right:1rem;top:0;height:3px;border-radius:0 0 3px 3px;background:linear-gradient(90deg,var(--brand),var(--brand-2))}
+.dd.open .dd-menu{display:block;animation:ddin .18s cubic-bezier(.2,.9,.3,1.1)}
+.dd.up .dd-menu{top:auto;bottom:calc(100% + 8px)}
+@keyframes ddin{from{opacity:0;transform:translateY(-6px) scale(.98)}to{opacity:1;transform:none}}
+.dd-opt{
+  display:flex;align-items:center;gap:.7rem;padding:.65rem .8rem;border-radius:10px;cursor:pointer;
+  font-size:.95rem;color:var(--slate);transition:background .12s,color .12s;outline:none;
+}
+.dd-opt .dot{width:8px;height:8px;border-radius:50%;background:var(--line);flex:none;transition:background .15s,transform .15s}
+.dd-opt .t{flex:1;font-weight:500}
+.dd-opt .ar{font-family:var(--font-ar);font-size:.78rem;color:var(--muted);direction:rtl}
+.dd-opt .ck{width:20px;height:20px;border-radius:6px;display:grid;place-items:center;font-size:.65rem;color:#fff;background:transparent;flex:none}
+.dd-opt .ck i{opacity:0}
+.dd-opt.selected .ck i{opacity:1}
+.dd-opt:hover,.dd-opt.active{background:var(--brand-tint);color:var(--brand)}
+.dd-opt:hover .dot,.dd-opt.active .dot{background:var(--brand);transform:scale(1.3)}
+.dd-opt.selected{color:var(--brand);font-weight:600}
+.dd-opt.selected .dot{background:var(--brand)}
+.dd-opt.selected .ck{background:var(--brand)}
+.dd-opt.other{margin-top:.25rem;border-top:1px dashed var(--line);border-radius:0 0 10px 10px;padding-top:.75rem}
+.dd-opt.other .dot{background:var(--accent)}
+.field.invalid .dd-btn{border-color:var(--danger);background:#FFF7F7;box-shadow:0 0 0 4px rgba(220,38,38,.1)}
+.modal-form .dd-btn{height:52px}
+.modal-box{overflow:visible}
+.dd.shake{animation:shake .4s}
+.seg-letter{font-family:var(--font-head);font-weight:800;font-size:1.05rem}
 .seg-t{display:flex;flex-direction:column;line-height:1.15}
 .seg-t b{font-family:var(--font-head);font-size:.95rem;color:var(--slate)}
 .seg-t small{font-size:.7rem;color:var(--muted)}
@@ -208,6 +262,7 @@ label .opt{color:var(--muted);font-weight:500;font-size:.75rem}
 .pr.hot{background:#FEE2E2;color:#B91C1C}
 .pr.warm{background:#FEF3C7;color:#B45309}
 .pr.cold{background:#E0F2F8;color:var(--brand)}
+td .interest{display:inline-block;font-size:.72rem;font-weight:700;padding:.15rem .5rem;border-radius:6px;background:#FFF6CC;color:#8A6400;margin-bottom:.2rem;white-space:nowrap}
 td .note{max-width:220px;font-size:.8rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .control input:focus,.control select:focus{
   border-color:var(--brand);background:#fff;
@@ -382,7 +437,7 @@ td a:hover{text-decoration:underline}
 @media (max-width:720px){
   .header-inner{grid-template-columns:1fr 1fr;grid-template-areas:"l r" "c c";padding:.6rem 1rem;gap:.4rem 1rem}
   .logo{grid-area:l}.logo.right{grid-area:r}.brand-center{grid-area:c}
-  .logo img{height:42px}.logo.right img{height:30px}
+  .logo img{height:42px}.logo.right img{height:34px}
   .brand-center p{display:none}
   .container{padding:1rem 1rem 3rem}
   .stats{grid-template-columns:1fr}
@@ -492,16 +547,34 @@ td a:hover{text-decoration:underline}
           <div class="field" data-field="industry">
             <label for="industry"><i class="fa-solid fa-industry" style="color:var(--brand)"></i> Industry <span class="opt">(optional)</span></label>
             <div class="control">
-              <input id="industry" name="industry" type="text" placeholder="e.g. Food & Beverage, Pharma, Textile" maxlength="80" list="industryList">
-              <datalist id="industryList">
-                <option value="Food & Beverage"><option value="Pharmaceutical"><option value="Textile">
-                <option value="Plastics & Packaging"><option value="Chemicals"><option value="Automotive">
-                <option value="Cement & Building Materials"><option value="Oil & Gas"><option value="Steel & Metals">
-                <option value="Electronics"><option value="Paper & Printing"><option value="Glass"><option value="Other">
-              </datalist>
+              <select id="industry" name="industry">
+                <option value="" selected>Select industry…</option>
+                <option value="Food & Beverage" data-ar="أغذية ومشروبات">Food & Beverage</option>
+                <option value="Pharmaceutical" data-ar="أدوية">Pharmaceutical</option>
+                <option value="Textile" data-ar="نسيج">Textile</option>
+                <option value="Plastics & Packaging" data-ar="بلاستيك وتعبئة">Plastics & Packaging</option>
+                <option value="Chemicals" data-ar="كيماويات">Chemicals</option>
+                <option value="Automotive" data-ar="سيارات">Automotive</option>
+                <option value="Cement & Building Materials" data-ar="أسمنت ومواد بناء">Cement & Building Materials</option>
+                <option value="Oil & Gas" data-ar="بترول وغاز">Oil & Gas</option>
+                <option value="Steel & Metals" data-ar="حديد ومعادن">Steel & Metals</option>
+                <option value="Electronics" data-ar="إلكترونيات">Electronics</option>
+                <option value="Paper & Printing" data-ar="ورق وطباعة">Paper & Printing</option>
+                <option value="Glass" data-ar="زجاج">Glass</option>
+                <option value="Other" data-ar="أخرى – اكتبها" data-other="1">Other</option>
+              </select>
               <i class="fa-solid fa-industry i"></i>
             </div>
             <div class="err"></div>
+          </div>
+
+          <div class="field other-field" data-field="industryOther" hidden>
+            <label for="industryOther"><i class="fa-solid fa-pen" style="color:var(--brand)"></i> Industry – which? <span class="req">*</span></label>
+            <div class="control">
+              <input id="industryOther" name="industryOther" type="text" placeholder="e.g. Mining, Dairy, Furniture…" maxlength="80">
+              <i class="fa-solid fa-pen i"></i>
+            </div>
+            <div class="err"><i class="fa-solid fa-circle-exclamation"></i> Please write the industry</div>
           </div>
 
           <div class="field" data-field="area">
@@ -509,13 +582,23 @@ td a:hover{text-decoration:underline}
             <div class="control">
               <select id="area" name="area" required>
                 <option value="" disabled selected>Select area…</option>
-                <option value="6th of October">6th of October &nbsp;(أكتوبر)</option>
-                <option value="10th of Ramadan">10th of Ramadan &nbsp;(العاشر)</option>
-                <option value="Sadat City">Sadat City &nbsp;(السادات)</option>
+                <option value="6th of October" data-ar="٦ أكتوبر">6th of October</option>
+                <option value="10th of Ramadan" data-ar="العاشر من رمضان">10th of Ramadan</option>
+                <option value="Sadat City" data-ar="مدينة السادات">Sadat City</option>
+                <option value="Other" data-ar="أخرى – اكتبها" data-other="1">Other</option>
               </select>
               <i class="fa-solid fa-location-dot i"></i>
             </div>
             <div class="err"><i class="fa-solid fa-circle-exclamation"></i> Please select an area</div>
+          </div>
+
+          <div class="field other-field" data-field="areaOther" hidden>
+            <label for="areaOther"><i class="fa-solid fa-pen" style="color:var(--brand)"></i> Area – where? <span class="req">*</span></label>
+            <div class="control">
+              <input id="areaOther" name="areaOther" type="text" placeholder="e.g. Alexandria, Borg El Arab, Ain Sokhna…" maxlength="80">
+              <i class="fa-solid fa-pen i"></i>
+            </div>
+            <div class="err"><i class="fa-solid fa-circle-exclamation"></i> Please write the area</div>
           </div>
 
           <div class="field" data-field="phone">
@@ -542,25 +625,53 @@ td a:hover{text-decoration:underline}
             <div class="seg" role="radiogroup" aria-label="Lead priority">
               <label class="seg-opt hot">
                 <input type="radio" name="priority" value="Hot">
-                <span class="seg-ic"><i class="fa-solid fa-fire"></i></span>
-                <span class="seg-t"><b>Hot</b><small>Call within 24h</small></span>
+                <span class="seg-ic seg-letter">V</span>
+                <span class="seg-t"><b>V</b><small>Follow-up in 1 day</small></span>
               </label>
               <label class="seg-opt warm">
                 <input type="radio" name="priority" value="Warm">
-                <span class="seg-ic"><i class="fa-solid fa-bolt"></i></span>
-                <span class="seg-t"><b>Warm</b><small>Call within 48h</small></span>
+                <span class="seg-ic seg-letter">I</span>
+                <span class="seg-t"><b>I</b><small>Follow-up in 2 days</small></span>
               </label>
               <label class="seg-opt cold">
                 <input type="radio" name="priority" value="Cold">
-                <span class="seg-ic"><i class="fa-regular fa-snowflake"></i></span>
-                <span class="seg-t"><b>Cold</b><small>Routine follow-up</small></span>
+                <span class="seg-ic seg-letter">C</span>
+                <span class="seg-t"><b>C</b><small>Follow-up in 7 days</small></span>
               </label>
             </div>
-            <div class="err"><i class="fa-solid fa-circle-exclamation"></i> Choose Hot, Warm or Cold</div>
+            <div class="err"><i class="fa-solid fa-circle-exclamation"></i> Choose V, I or C</div>
+          </div>
+
+          <div class="field" data-field="interest">
+            <label for="interest"><i class="fa-solid fa-star" style="color:var(--brand)"></i> Interest <span class="req">*</span></label>
+            <div class="control">
+              <select id="interest" name="interest" required>
+                <option value="" disabled selected>Select interest…</option>
+                <option value="Compressors" data-ar="ضواغط هواء">Compressors</option>
+                <option value="Vacuum" data-ar="فاكيوم">Vacuum</option>
+                <option value="Gas generator" data-ar="مولدات غاز">Gas generator</option>
+                <option value="E-Air" data-ar="ضواغط كهربائية متنقلة">E-Air</option>
+                <option value="High pressure" data-ar="ضغط عالي">High pressure</option>
+                <option value="After sales" data-ar="خدمة ما بعد البيع">After sales</option>
+                <option value="Installation" data-ar="تركيبات">Installation</option>
+                <option value="Other" data-ar="أخرى – اكتبها" data-other="1">Other</option>
+              </select>
+              <i class="fa-solid fa-star i"></i>
+            </div>
+            <div class="err"><i class="fa-solid fa-circle-exclamation"></i> Please select an interest</div>
+          </div>
+
+          <div class="field other-field" data-field="interestOther" hidden>
+            <label for="interestOther"><i class="fa-solid fa-pen" style="color:var(--brand)"></i> Interest – what? <span class="req">*</span></label>
+            <div class="control">
+              <input id="interestOther" name="interestOther" type="text" placeholder="e.g. Blowers, Dryers, Nitrogen…" maxlength="80">
+              <i class="fa-solid fa-pen i"></i>
+            </div>
+            <div class="err"><i class="fa-solid fa-circle-exclamation"></i> Please write the interest</div>
           </div>
 
           <div class="field full" data-field="notes">
-            <label for="notes"><i class="fa-regular fa-note-sticky" style="color:var(--brand)"></i> Notes / Interest <span class="opt">(optional – what are they interested in?)</span></label>
+            <label for="notes"><i class="fa-regular fa-note-sticky" style="color:var(--brand)"></i> Notes <span class="opt">(optional)</span></label>
             <div class="control">
               <textarea id="notes" name="notes" rows="2" maxlength="500" placeholder="e.g. Needs a 75 kW screw compressor for a new line, asked about service contract…"></textarea>
               <i class="fa-regular fa-note-sticky i"></i>
@@ -593,7 +704,7 @@ td a:hover{text-decoration:underline}
       <table>
         <thead>
           <tr>
-            <th>#</th><th>Customer</th><th>Company</th><th>Priority</th><th>Area</th><th>Phone</th><th>Notes</th><th>Registered</th><th style="text-align:center">Sheet</th>
+            <th>#</th><th>Customer</th><th>Company</th><th>Priority</th><th>Area</th><th>Phone</th><th>Interest / Notes</th><th>Registered</th><th style="text-align:center">Sheet</th>
           </tr>
         </thead>
         <tbody id="rows"></tbody>
@@ -715,10 +826,78 @@ const CONFIG = {
   const $ = s => document.querySelector(s);
   const form = $('#leadForm');
   const rowsEl = $('#rows');
-  const fields = ['name','title','company','industry','area','phone','email','notes'];
-  const PRIORITY = { Hot: { days:1, icon:'fa-solid fa-fire',  label:'Call within 24h' },
-                     Warm:{ days:2, icon:'fa-solid fa-bolt',  label:'Call within 48h' },
-                     Cold:{ days:7, icon:'fa-regular fa-snowflake', label:'Routine follow-up' } };
+  const fields = ['name','title','company','industry','industryOther','area','areaOther','phone','email','interest','interestOther','notes'];
+
+  /* ---------- Premium dropdown: wraps a native <select> (kept for form values) ---------- */
+  const DD = new Map();
+  function ddEnhance(sel){
+    if(DD.has(sel)) return DD.get(sel);
+    const dd = document.createElement('div'); dd.className = 'dd';
+    dd.innerHTML = '<button type="button" class="dd-btn" aria-haspopup="listbox" aria-expanded="false"><span class="dd-val"></span><span class="dd-chev"><i class="fa-solid fa-chevron-down"></i></span></button><div class="dd-menu" role="listbox"></div>';
+    sel.classList.add('dd-native'); sel.tabIndex = -1;
+    sel.insertAdjacentElement('afterend', dd);
+    const btn = dd.firstElementChild, menu = dd.lastElementChild;
+    const api = { dd, btn, menu, sel, refresh, open, close };
+    function refresh(){
+      const o = sel.selectedOptions[0];
+      const val = btn.firstElementChild;
+      if(!o || !o.value){ val.className = 'dd-val placeholder'; val.textContent = (sel.options[0] && !sel.options[0].value) ? sel.options[0].textContent : 'Select…'; }
+      else { val.className = 'dd-val'; val.innerHTML = esc(o.textContent) + (o.dataset.ar ? '<span class="ar">' + esc(o.dataset.ar) + '</span>' : ''); }
+    }
+    function build(){
+      menu.innerHTML = [...sel.options].filter(o => o.value).map(o =>
+        `<div class="dd-opt${o.selected?' selected':''}${o.dataset.other?' other':''}" role="option" tabindex="-1" data-value="${esc(o.value)}" aria-selected="${o.selected}">
+           <span class="dot"></span><span class="t">${esc(o.textContent)}</span>${o.dataset.ar?`<span class="ar">${esc(o.dataset.ar)}</span>`:''}<span class="ck"><i class="fa-solid fa-check"></i></span></div>`).join('');
+    }
+    function open(){
+      if(dd.classList.contains('open')) return;
+      DD.forEach(x => x !== api && x.close());
+      build();
+      const r = btn.getBoundingClientRect();
+      dd.classList.toggle('up', window.innerHeight - r.bottom < 320 && r.top > 320);
+      dd.classList.add('open'); btn.setAttribute('aria-expanded','true');
+      const cur = menu.querySelector('.selected') || menu.firstElementChild;
+      if(cur){ cur.classList.add('active'); cur.scrollIntoView({block:'nearest'}); }
+    }
+    function close(focusBtn){
+      if(!dd.classList.contains('open')) return;
+      dd.classList.remove('open'); btn.setAttribute('aria-expanded','false');
+      if(focusBtn) btn.focus();
+    }
+    function choose(opt){
+      sel.value = opt.dataset.value; refresh(); close(true);
+      sel.dispatchEvent(new Event('change', { bubbles:true }));
+    }
+    btn.addEventListener('click', ()=> dd.classList.contains('open') ? close() : open());
+    btn.addEventListener('keydown', e => {
+      if(['ArrowDown','ArrowUp',' ','Enter'].includes(e.key)){ e.preventDefault(); open(); (menu.querySelector('.active') || menu.firstElementChild)?.focus(); }
+    });
+    menu.addEventListener('click', e => { const o = e.target.closest('.dd-opt'); if(o) choose(o); });
+    menu.addEventListener('mousemove', e => { const o = e.target.closest('.dd-opt'); if(o && !o.classList.contains('active')){ menu.querySelectorAll('.active').forEach(x => x.classList.remove('active')); o.classList.add('active'); } });
+    menu.addEventListener('keydown', e => {
+      const opts = [...menu.children]; let i = opts.indexOf(document.activeElement);
+      if(e.key === 'ArrowDown'){ e.preventDefault(); i = Math.min(opts.length-1, i+1); }
+      else if(e.key === 'ArrowUp'){ e.preventDefault(); i = Math.max(0, i-1); }
+      else if(e.key === 'Home'){ e.preventDefault(); i = 0; } else if(e.key === 'End'){ e.preventDefault(); i = opts.length-1; }
+      else if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); if(i >= 0) choose(opts[i]); return; }
+      else if(e.key === 'Escape'){ e.preventDefault(); close(true); return; }
+      else if(e.key === 'Tab'){ close(); return; }
+      else if(e.key.length === 1){ const k = e.key.toLowerCase(); const j = opts.findIndex((o, idx) => idx > i && o.textContent.trim().toLowerCase().startsWith(k)); i = j >= 0 ? j : opts.findIndex(o => o.textContent.trim().toLowerCase().startsWith(k)); if(i < 0) return; }
+      else return;
+      opts.forEach(o => o.classList.remove('active')); opts[i].classList.add('active'); opts[i].focus();
+    });
+    document.addEventListener('pointerdown', e => { if(!dd.contains(e.target)) close(); });
+    refresh();
+    DD.set(sel, api);
+    return api;
+  }
+  const ddRefresh = sel => DD.get(sel)?.refresh();
+  document.querySelectorAll('#leadForm select, #engineerSelect').forEach(ddEnhance);
+  // Stored/sent as Hot / Warm / Cold (the Google Sheet works with those); shown on screen only as the letters V / I / C
+  const PRIORITY = { Hot: { days:1, code:'V', label:'Follow-up in 1 day' },
+                     Warm:{ days:2, code:'I', label:'Follow-up in 2 days' },
+                     Cold:{ days:7, code:'C', label:'Follow-up in 7 days' } };
+  const prCode = p => (PRIORITY[p] || PRIORITY.Cold).code;
 
   /* ---------- Storage ---------- */
   function load(){
@@ -796,8 +975,9 @@ const CONFIG = {
       else { engSelect.value = '__other'; engOther.value = engineer; }
     }
     engOther.parentElement.style.display = engSelect.value === '__other' ? 'block' : 'none';
+    ddRefresh(engSelect);
     engModal.classList.add('open');
-    setTimeout(()=> (engSelect.value === '__other' ? engOther : engSelect).focus(), 50);
+    setTimeout(()=> (engSelect.value === '__other' ? engOther : DD.get(engSelect).btn).focus(), 50);
   }
   engSelect.addEventListener('change', ()=>{
     const other = engSelect.value === '__other';
@@ -807,7 +987,7 @@ const CONFIG = {
   $('#engineerForm').addEventListener('submit', e => {
     e.preventDefault();
     const v = engSelect.value === '__other' ? engOther.value.trim() : engSelect.value;
-    if(!v){ engSelect.classList.add('shake'); setTimeout(()=> engSelect.classList.remove('shake'), 500); return; }
+    if(!v){ const dd = DD.get(engSelect).dd; dd.classList.add('shake'); setTimeout(()=> dd.classList.remove('shake'), 500); return; }
     engineer = v.slice(0, 60);
     localStorage.setItem(ENGINEER_KEY, engineer);
     engModal.classList.remove('open');
@@ -823,6 +1003,10 @@ const CONFIG = {
     name:    v => v.trim().length >= 2,
     company: v => v.trim().length >= 2,
     area:    v => !!v,
+    areaOther: v => form.elements.area.value !== 'Other' || v.trim().length >= 2,
+    industryOther: v => form.elements.industry.value !== 'Other' || v.trim().length >= 2,
+    interest: v => !!v,
+    interestOther: v => form.elements.interest.value !== 'Other' || v.trim().length >= 2,
     phone:   v => { const d = digits(v); return d.length >= 8 && d.length <= 15 && /^[\d\s+()-]+$/.test(v.trim()); },
     email:   v => !v.trim() || /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()),
     priority:v => !!PRIORITY[v],
@@ -848,9 +1032,16 @@ const CONFIG = {
   fields.forEach(n => {
     const el = form.elements[n]; if(!el) return;
     el.addEventListener('input', ()=>{ if(el.closest('.field').classList.contains('invalid')) validateField(n); if(n==='phone') checkDup(); });
-    el.addEventListener('change', ()=>{ if(n==='area') validateField(n); });
+    el.addEventListener('change', ()=>{ if(n==='area' || n==='interest' || n==='industry'){ validateField(n); toggleOther(n); } });
     el.addEventListener('blur', ()=>{ if(el.value.trim()) validateField(n); });
   });
+  // "Other" in Area / Interest reveals a free-text box
+  function toggleOther(n){
+    const other = n + 'Other', show = form.elements[n].value === 'Other';
+    const f = form.querySelector(`[data-field="${other}"]`);
+    f.hidden = !show;
+    if(show) form.elements[other].focus(); else { form.elements[other].value = ''; f.classList.remove('invalid'); }
+  }
   function checkDup(){
     const d = digits(form.elements.phone.value);
     $('#dupHint').classList.toggle('show', d.length >= 8 && leads.some(l => digits(l.phone) === d));
@@ -867,11 +1058,12 @@ const CONFIG = {
       name: form.elements.name.value.trim(),
       title: form.elements.title.value.trim(),
       company: form.elements.company.value.trim(),
-      industry: form.elements.industry.value.trim(),
-      area: form.elements.area.value,
+      industry: form.elements.industry.value === 'Other' ? form.elements.industryOther.value.trim() : form.elements.industry.value,
+      area: form.elements.area.value === 'Other' ? form.elements.areaOther.value.trim() : form.elements.area.value,
       phone: form.elements.phone.value.trim(),
       email: form.elements.email.value.trim().toLowerCase(),
       priority: form.elements.priority.value,
+      interest: form.elements.interest.value === 'Other' ? form.elements.interestOther.value.trim() : form.elements.interest.value,
       notes: form.elements.notes.value.trim(),
       engineer,
       timestamp: now.toISOString(),
@@ -881,7 +1073,7 @@ const CONFIG = {
     persist();
     render(lead.id);
     resetForm();
-    toast('success','Visitor saved', `${lead.name} · ${lead.company} · ${lead.priority} lead`);
+    toast('success','Visitor saved', `${lead.name} · ${lead.company} · ${prCode(lead.priority)}`);
     const st = $('#statTotal'); st.classList.remove('bump'); void st.offsetWidth; st.classList.add('bump');
     syncPending();
   });
@@ -889,6 +1081,10 @@ const CONFIG = {
   function resetForm(){
     form.reset();
     form.elements.area.selectedIndex = 0;
+    form.elements.interest.selectedIndex = 0;
+    form.elements.industry.selectedIndex = 0;
+    toggleOther('area'); toggleOther('interest'); toggleOther('industry');
+    form.querySelectorAll('select').forEach(ddRefresh);
     form.querySelectorAll('.field.invalid').forEach(f => f.classList.remove('invalid'));
     $('#dupHint').classList.remove('show');
     form.elements.name.focus();
@@ -902,7 +1098,7 @@ const CONFIG = {
     return {
       token: CONFIG.TOKEN, id: l.id, name: l.name, title: l.title, company: l.company, industry: l.industry,
       area: l.area, phone: l.phone, email: l.email, engineer: l.engineer,
-      priority: l.priority || 'Cold', notes: l.notes || '',
+      priority: l.priority || 'Cold', interest: l.interest || '', notes: l.notes || '',
       t: { y: d.getFullYear(), m: d.getMonth()+1, d: d.getDate(), hh: d.getHours(), mm: d.getMinutes() },
       iso: l.timestamp,
     };
@@ -965,7 +1161,7 @@ const CONFIG = {
     if(!q) return leads;
     const qd = q.replace(/\D/g,'');
     return leads.filter(l =>
-      [l.name,l.title,l.company,l.industry,l.area,l.email,l.engineer,l.priority,l.notes].some(v => (v||'').toLowerCase().includes(q)) ||
+      [l.name,l.title,l.company,l.industry,l.area,l.email,l.engineer,l.priority,prCode(l.priority),l.interest,l.notes].some(v => (v||'').toLowerCase().includes(q)) ||
       (qd && digits(l.phone).includes(qd))
     );
   }
@@ -976,7 +1172,7 @@ const CONFIG = {
   }
   function priorityPill(l){
     const p = PRIORITY[l.priority] ? l.priority : 'Cold';
-    return `<span class="pr ${p.toLowerCase()}" title="${PRIORITY[p].label} · due ${fmtDate(dueDate(l.timestamp, p))}"><i class="${PRIORITY[p].icon}"></i> ${p}</span>`;
+    return `<span class="pr ${p.toLowerCase()}" title="${PRIORITY[p].label} · due ${fmtDate(dueDate(l.timestamp, p))}">${PRIORITY[p].code}</span>`;
   }
   function render(highlightId){
     const list = filtered();
@@ -1000,7 +1196,7 @@ const CONFIG = {
         <td>${priorityPill(l)}</td>
         <td><span class="pill">${esc(l.area)}</span></td>
         <td class="mono"><a href="tel:${esc(normPhone(l.phone))}">${esc(l.phone)}</a>${l.email?`<div class="sub"><a href="mailto:${esc(l.email)}">${esc(l.email)}</a></div>`:''}</td>
-        <td>${l.notes?`<div class="note" title="${esc(l.notes)}">${esc(l.notes)}</div>`:'<span class="sub">—</span>'}</td>
+        <td>${l.interest?`<div><span class="interest">${esc(l.interest)}</span></div>`:''}${l.notes?`<div class="note" title="${esc(l.notes)}">${esc(l.notes)}</div>`:(l.interest?'':'<span class="sub">—</span>')}</td>
         <td class="mono">${fmtDate(l.timestamp)}<div class="sub">${fmtTime(l.timestamp)} · ${esc(l.engineer||'')}</div></td>
         <td style="text-align:center">${syncIcon(l)}</td>
       </tr>`).join('');
@@ -1060,7 +1256,7 @@ const CONFIG = {
       '#': i+1, 'Date': fmtDate(l.timestamp), 'Time': fmtTime(l.timestamp),
       'Customer Name': l.name, 'Title': l.title, 'Company': l.company, 'Industry': l.industry,
       'Area': l.area, 'Priority': l.priority || 'Cold', 'Phone No.': l.phone, 'Email': l.email,
-      'Notes': l.notes || '', 'Engineer': l.engineer, 'Follow-up Due': fmtDate(dueDate(l.timestamp, l.priority)),
+      'Interest': l.interest || '', 'Notes': l.notes || '', 'Engineer': l.engineer, 'Follow-up Due': fmtDate(dueDate(l.timestamp, l.priority)),
       'Sheet Status': l.sync === 'synced' ? 'Synced' : l.sync === 'error' ? 'Rejected' : 'Pending',
     }));
   }

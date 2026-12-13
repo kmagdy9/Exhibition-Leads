@@ -119,16 +119,34 @@
           <div class="field" data-field="industry">
             <label for="industry"><i class="fa-solid fa-industry" style="color:var(--brand)"></i> Industry <span class="opt">(optional)</span></label>
             <div class="control">
-              <input id="industry" name="industry" type="text" placeholder="e.g. Food & Beverage, Pharma, Textile" maxlength="80" list="industryList">
-              <datalist id="industryList">
-                <option value="Food & Beverage"><option value="Pharmaceutical"><option value="Textile">
-                <option value="Plastics & Packaging"><option value="Chemicals"><option value="Automotive">
-                <option value="Cement & Building Materials"><option value="Oil & Gas"><option value="Steel & Metals">
-                <option value="Electronics"><option value="Paper & Printing"><option value="Glass"><option value="Other">
-              </datalist>
+              <select id="industry" name="industry">
+                <option value="" selected>Select industry…</option>
+                <option value="Food & Beverage" data-ar="أغذية ومشروبات">Food & Beverage</option>
+                <option value="Pharmaceutical" data-ar="أدوية">Pharmaceutical</option>
+                <option value="Textile" data-ar="نسيج">Textile</option>
+                <option value="Plastics & Packaging" data-ar="بلاستيك وتعبئة">Plastics & Packaging</option>
+                <option value="Chemicals" data-ar="كيماويات">Chemicals</option>
+                <option value="Automotive" data-ar="سيارات">Automotive</option>
+                <option value="Cement & Building Materials" data-ar="أسمنت ومواد بناء">Cement & Building Materials</option>
+                <option value="Oil & Gas" data-ar="بترول وغاز">Oil & Gas</option>
+                <option value="Steel & Metals" data-ar="حديد ومعادن">Steel & Metals</option>
+                <option value="Electronics" data-ar="إلكترونيات">Electronics</option>
+                <option value="Paper & Printing" data-ar="ورق وطباعة">Paper & Printing</option>
+                <option value="Glass" data-ar="زجاج">Glass</option>
+                <option value="Other" data-ar="أخرى – اكتبها" data-other="1">Other</option>
+              </select>
               <i class="fa-solid fa-industry i"></i>
             </div>
             <div class="err"></div>
+          </div>
+
+          <div class="field other-field" data-field="industryOther" hidden>
+            <label for="industryOther"><i class="fa-solid fa-pen" style="color:var(--brand)"></i> Industry – which? <span class="req">*</span></label>
+            <div class="control">
+              <input id="industryOther" name="industryOther" type="text" placeholder="e.g. Mining, Dairy, Furniture…" maxlength="80">
+              <i class="fa-solid fa-pen i"></i>
+            </div>
+            <div class="err"><i class="fa-solid fa-circle-exclamation"></i> Please write the industry</div>
           </div>
 
           <div class="field" data-field="area">
@@ -136,13 +154,23 @@
             <div class="control">
               <select id="area" name="area" required>
                 <option value="" disabled selected>Select area…</option>
-                <option value="6th of October">6th of October &nbsp;(أكتوبر)</option>
-                <option value="10th of Ramadan">10th of Ramadan &nbsp;(العاشر)</option>
-                <option value="Sadat City">Sadat City &nbsp;(السادات)</option>
+                <option value="6th of October" data-ar="٦ أكتوبر">6th of October</option>
+                <option value="10th of Ramadan" data-ar="العاشر من رمضان">10th of Ramadan</option>
+                <option value="Sadat City" data-ar="مدينة السادات">Sadat City</option>
+                <option value="Other" data-ar="أخرى – اكتبها" data-other="1">Other</option>
               </select>
               <i class="fa-solid fa-location-dot i"></i>
             </div>
             <div class="err"><i class="fa-solid fa-circle-exclamation"></i> Please select an area</div>
+          </div>
+
+          <div class="field other-field" data-field="areaOther" hidden>
+            <label for="areaOther"><i class="fa-solid fa-pen" style="color:var(--brand)"></i> Area – where? <span class="req">*</span></label>
+            <div class="control">
+              <input id="areaOther" name="areaOther" type="text" placeholder="e.g. Alexandria, Borg El Arab, Ain Sokhna…" maxlength="80">
+              <i class="fa-solid fa-pen i"></i>
+            </div>
+            <div class="err"><i class="fa-solid fa-circle-exclamation"></i> Please write the area</div>
           </div>
 
           <div class="field" data-field="phone">
@@ -169,25 +197,53 @@
             <div class="seg" role="radiogroup" aria-label="Lead priority">
               <label class="seg-opt hot">
                 <input type="radio" name="priority" value="Hot">
-                <span class="seg-ic"><i class="fa-solid fa-fire"></i></span>
-                <span class="seg-t"><b>Hot</b><small>Call within 24h</small></span>
+                <span class="seg-ic seg-letter">V</span>
+                <span class="seg-t"><b>V</b><small>Follow-up in 1 day</small></span>
               </label>
               <label class="seg-opt warm">
                 <input type="radio" name="priority" value="Warm">
-                <span class="seg-ic"><i class="fa-solid fa-bolt"></i></span>
-                <span class="seg-t"><b>Warm</b><small>Call within 48h</small></span>
+                <span class="seg-ic seg-letter">I</span>
+                <span class="seg-t"><b>I</b><small>Follow-up in 2 days</small></span>
               </label>
               <label class="seg-opt cold">
                 <input type="radio" name="priority" value="Cold">
-                <span class="seg-ic"><i class="fa-regular fa-snowflake"></i></span>
-                <span class="seg-t"><b>Cold</b><small>Routine follow-up</small></span>
+                <span class="seg-ic seg-letter">C</span>
+                <span class="seg-t"><b>C</b><small>Follow-up in 7 days</small></span>
               </label>
             </div>
-            <div class="err"><i class="fa-solid fa-circle-exclamation"></i> Choose Hot, Warm or Cold</div>
+            <div class="err"><i class="fa-solid fa-circle-exclamation"></i> Choose V, I or C</div>
+          </div>
+
+          <div class="field" data-field="interest">
+            <label for="interest"><i class="fa-solid fa-star" style="color:var(--brand)"></i> Interest <span class="req">*</span></label>
+            <div class="control">
+              <select id="interest" name="interest" required>
+                <option value="" disabled selected>Select interest…</option>
+                <option value="Compressors" data-ar="ضواغط هواء">Compressors</option>
+                <option value="Vacuum" data-ar="فاكيوم">Vacuum</option>
+                <option value="Gas generator" data-ar="مولدات غاز">Gas generator</option>
+                <option value="E-Air" data-ar="ضواغط كهربائية متنقلة">E-Air</option>
+                <option value="High pressure" data-ar="ضغط عالي">High pressure</option>
+                <option value="After sales" data-ar="خدمة ما بعد البيع">After sales</option>
+                <option value="Installation" data-ar="تركيبات">Installation</option>
+                <option value="Other" data-ar="أخرى – اكتبها" data-other="1">Other</option>
+              </select>
+              <i class="fa-solid fa-star i"></i>
+            </div>
+            <div class="err"><i class="fa-solid fa-circle-exclamation"></i> Please select an interest</div>
+          </div>
+
+          <div class="field other-field" data-field="interestOther" hidden>
+            <label for="interestOther"><i class="fa-solid fa-pen" style="color:var(--brand)"></i> Interest – what? <span class="req">*</span></label>
+            <div class="control">
+              <input id="interestOther" name="interestOther" type="text" placeholder="e.g. Blowers, Dryers, Nitrogen…" maxlength="80">
+              <i class="fa-solid fa-pen i"></i>
+            </div>
+            <div class="err"><i class="fa-solid fa-circle-exclamation"></i> Please write the interest</div>
           </div>
 
           <div class="field full" data-field="notes">
-            <label for="notes"><i class="fa-regular fa-note-sticky" style="color:var(--brand)"></i> Notes / Interest <span class="opt">(optional – what are they interested in?)</span></label>
+            <label for="notes"><i class="fa-regular fa-note-sticky" style="color:var(--brand)"></i> Notes <span class="opt">(optional)</span></label>
             <div class="control">
               <textarea id="notes" name="notes" rows="2" maxlength="500" placeholder="e.g. Needs a 75 kW screw compressor for a new line, asked about service contract…"></textarea>
               <i class="fa-regular fa-note-sticky i"></i>
@@ -220,7 +276,7 @@
       <table>
         <thead>
           <tr>
-            <th>#</th><th>Customer</th><th>Company</th><th>Priority</th><th>Area</th><th>Phone</th><th>Notes</th><th>Registered</th><th style="text-align:center">Sheet</th>
+            <th>#</th><th>Customer</th><th>Company</th><th>Priority</th><th>Area</th><th>Phone</th><th>Interest / Notes</th><th>Registered</th><th style="text-align:center">Sheet</th>
           </tr>
         </thead>
         <tbody id="rows"></tbody>
