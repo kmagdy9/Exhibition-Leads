@@ -192,7 +192,6 @@ label .opt{color:var(--muted);font-weight:500;font-size:.75rem}
 }
 .dd-menu::before{content:"";position:absolute;left:1rem;right:1rem;top:0;height:3px;border-radius:0 0 3px 3px;background:linear-gradient(90deg,var(--brand),var(--brand-2))}
 .dd.open .dd-menu{display:block;animation:ddin .18s cubic-bezier(.2,.9,.3,1.1)}
-.dd.up .dd-menu{top:auto;bottom:calc(100% + 8px)}
 @keyframes ddin{from{opacity:0;transform:translateY(-6px) scale(.98)}to{opacity:1;transform:none}}
 .dd-opt{
   display:flex;align-items:center;gap:.7rem;padding:.65rem .8rem;border-radius:10px;cursor:pointer;

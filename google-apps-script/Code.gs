@@ -340,6 +340,7 @@ function doGet(e) {
   // otherwise serve the lead-capture app itself (file index.html in this project)
   return HtmlService.createHtmlOutputFromFile('index')
     .setTitle('CATE | Exhibition Lead Capture')
+    .setFaviconUrl('https://cate-eg.com/Only%20CATE.png')   // must be a public .png/.ico URL (same icon as the website)
     .addMetaTag('viewport', 'width=device-width, initial-scale=1, viewport-fit=cover')
     .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
 }

@@ -14,6 +14,7 @@ html = html.replace('<script src="js/app.js"></script>', '<script>\n' + js + '\n
 // small logo (224px high) keeps the file ~100 KB; the full one is 500+ KB
 html = html.replace('src="assets/cate-logo.png"', 'src="' + b64('google-apps-script/cate-logo-sm.png') + '"');
 html = html.replace('src="assets/atlas-copco-logo.png"', 'src="' + b64('assets/atlas-copco-logo.png') + '"');
+html = html.replace('href="assets/favicon.png"', 'href="' + b64('assets/favicon.png') + '"');
 for (const s of ['css/style.css', 'js/app.js', 'assets/']) if (html.includes('"' + s)) throw new Error('unreplaced ' + s);
 fs.writeFileSync(path.join(root, 'google-apps-script/index.html'), html);
 console.log('bundled', html.length, 'chars ->', path.join(root, 'google-apps-script/index.html'));

@@ -58,15 +58,34 @@ const CONFIG = {
       if(dd.classList.contains('open')) return;
       DD.forEach(x => x !== api && x.close());
       build();
-      const r = btn.getBoundingClientRect();
-      dd.classList.toggle('up', window.innerHeight - r.bottom < 320 && r.top > 320);
       dd.classList.add('open'); btn.setAttribute('aria-expanded','true');
+      // Always open downward. Fit the menu to the space below the field; if that is
+      // too little, scroll the page down (keeping the field under the sticky bar) so
+      // the whole menu is visible instead of opening upward over the header.
+      const GAP = 8, PAD = 12, MAXH = 300, MINH = 170;
+      const sticky = [...document.querySelectorAll('.header,header')].find(e => getComputedStyle(e).position === 'sticky');
+      const stickyH = sticky ? sticky.getBoundingClientRect().height : 0;
+      const r = btn.getBoundingClientRect();
+      const want = Math.min(MAXH, menu.scrollHeight + 2);
+      let avail = window.innerHeight - r.bottom - GAP - PAD;
+      if(avail < want && !dd.closest('.modal')){   // inside a fixed modal, scrolling the page would not move the field
+        const canScroll = Math.max(0, r.top - stickyH - PAD);          // keep the field below the sticky header
+        const by = Math.min(want - avail, canScroll);
+        if(by > 0){
+          const doc = document.documentElement;
+          const room = doc.scrollHeight - window.innerHeight - window.scrollY; // how far the page can still scroll
+          if(room < by) document.body.style.paddingBottom = (by - room + PAD) + 'px';   // make room; cleared on close
+          window.scrollBy(0, by); avail += by;
+        }
+      }
+      menu.style.maxHeight = Math.max(MINH, Math.min(MAXH, avail)) + 'px';
       const cur = menu.querySelector('.selected') || menu.firstElementChild;
-      if(cur){ cur.classList.add('active'); cur.scrollIntoView({block:'nearest'}); }
+      if(cur){ cur.classList.add('active'); menu.scrollTop = Math.max(0, cur.offsetTop - menu.clientHeight / 2 + cur.offsetHeight / 2); }
     }
     function close(focusBtn){
       if(!dd.classList.contains('open')) return;
       dd.classList.remove('open'); btn.setAttribute('aria-expanded','false');
+      document.body.style.paddingBottom = '';
       if(focusBtn) btn.focus();
     }
     function choose(opt){
