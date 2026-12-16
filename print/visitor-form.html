@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>CATE – Exhibition Visitor Registration Form (A4)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Inter:wght@400;500;600&family=Cairo:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  /* Same brand tokens as the app (cate-eg.com) */
+  :root{
+    --brand:#006F8F; --cyan:#0098C8; --navy:#001F2B; --slate:#1E293B; --muted:#64748B;
+    --line:#CBD5E1; --light:#F1F8FA; --yellow:#FFD100;
+    --hot:#B91C1C;
+    --font-head:'Outfit',sans-serif; --font-body:'Inter',sans-serif; --font-ar:'Cairo',sans-serif;
+  }
+  @page{ size:A4 portrait; margin:0; }
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html,body{ background:#fff; }
+  body{ font-family:var(--font-body); color:var(--slate); font-size:10.5pt; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  .page{ width:210mm; height:297mm; padding:11mm 11mm 20mm; position:relative; overflow:hidden; display:flex; flex-direction:column; }
+  .ar{ font-family:var(--font-ar); direction:rtl; }
+
+  /* ---- header ---- */
+  .topbar{ height:3.5mm; background:var(--brand); border-radius:1.2mm 1.2mm 0 0; }
+  header{ display:grid; grid-template-columns:34mm minmax(0,1fr) 34mm; align-items:center; gap:5mm; padding:3.5mm 2mm 2.5mm; }
+  header img.cate{ height:15mm; width:auto; }
+  header img.ac{ height:10.5mm; width:auto; justify-self:end; }
+  header .ttl{ text-align:center; min-width:0; }
+  header h1{ font-family:var(--font-head); font-weight:800; font-size:16pt; white-space:nowrap; color:var(--brand); letter-spacing:-.01em; line-height:1.1; }
+  header .sub{ font-size:7.5pt; color:var(--muted); margin-top:1.2mm; white-space:nowrap; }
+  header .ar-t{ font-size:11pt; font-weight:700; color:var(--navy); margin-top:.8mm; }
+  .yellow{ height:1.6mm; background:var(--yellow); margin:0; border-radius:1mm; }
+
+  /* ---- meta strip ---- */
+  .meta{ display:grid; grid-template-columns:1.1fr .9fr 2fr; gap:3mm; padding:3mm 0 0; }
+  .meta .m{ background:var(--light); border-radius:2mm; padding:1.8mm 3mm 2.2mm; }
+  .meta .m small{ display:block; font-family:var(--font-head); font-weight:600; font-size:7pt; color:var(--muted); text-transform:uppercase; letter-spacing:.06em; }
+  .meta .m .w{ height:6.5mm; border-bottom:.4mm solid var(--brand); margin-top:1mm; display:flex; align-items:flex-end; font-size:9pt; color:var(--muted); }
+  .meta .m .w span{ letter-spacing:.15em; }
+
+  /* ---- form ---- */
+  main{ padding:3mm 0 0; flex:1; display:flex; flex-direction:column; gap:2.6mm; }
+  .row{ display:grid; gap:4mm; }
+  .c2{ grid-template-columns:1fr 1fr; }
+  .f{ display:flex; flex-direction:column; }
+  label{ font-family:var(--font-head); font-weight:600; font-size:9pt; color:var(--navy); display:flex; align-items:baseline; gap:1.5mm; margin-bottom:1.2mm; }
+  label .req{ color:var(--hot); font-weight:800; }
+  label .opt{ font-family:var(--font-body); font-weight:400; font-size:7.5pt; color:var(--muted); }
+  label .arl{ margin-inline-start:auto; font-family:var(--font-ar); font-weight:500; font-size:8pt; color:var(--muted); direction:rtl; }
+  .box{ border:.35mm solid var(--line); border-radius:2mm; background:#fff; }
+  .line{ height:9.5mm; }                                  /* single writing line */
+  .line.sm{ height:8.8mm; }
+  .hintrow{ font-size:7.5pt; color:var(--muted); margin-top:1mm; }
+
+  /* checkboxes */
+  .chk{ display:flex; gap:2.5mm; }
+  .chk .o{ flex:1; min-width:0; display:flex; align-items:center; gap:2mm; border:.35mm solid var(--line); border-radius:2mm; padding:2mm 2.2mm; font-weight:500; font-size:8.6pt; background:#fff; white-space:nowrap; }
+  .chk .o i{ width:5.2mm; height:5.2mm; border:.45mm solid var(--brand); border-radius:1.2mm; flex:none; background:#fff; }
+  .chk.grid4{ display:grid; grid-template-columns:repeat(4,1fr); }
+  .chk .o .wl{ flex:1; min-width:12mm; border-bottom:.35mm solid var(--brand); height:4.5mm; margin:0 1.5mm; }
+  .chk .o.oth .arx{ margin-inline-start:0; }
+  .chk .o .arx{ margin-inline-start:auto; font-family:var(--font-ar); font-size:7pt; color:var(--muted); direction:rtl; }
+
+
+  /* notes */
+  .notes{ flex:1; min-height:24mm; border:.35mm solid var(--line); border-radius:2mm; display:flex; flex-direction:column; padding:0 3mm; }
+  .notes div{ flex:1; border-bottom:.25mm solid var(--line); }
+  .notes div:last-child{ border-bottom:0; }
+
+  /* office use */
+  .office{ margin-top:1mm; border:.35mm dashed var(--brand); border-radius:2mm; padding:2.2mm 3.5mm; display:flex; align-items:center; gap:5mm; background:var(--light); }
+  .office .t{ font-family:var(--font-head); font-weight:700; font-size:8pt; color:var(--brand); text-transform:uppercase; letter-spacing:.06em; white-space:nowrap; }
+  .office .o{ display:flex; align-items:center; gap:1.6mm; font-size:8.5pt; color:var(--slate); white-space:nowrap; }
+  .office .o i{ width:4.2mm; height:4.2mm; border:.4mm solid var(--brand); border-radius:1mm; background:#fff; }
+  .office .w{ flex:1; border-bottom:.35mm solid var(--brand); height:5mm; }
+
+  /* footer */
+  footer{ position:absolute; left:11mm; right:11mm; bottom:11mm; height:7.5mm; border-radius:0 0 1.5mm 1.5mm; background:var(--navy); color:#fff; display:flex; align-items:center; justify-content:space-between; gap:5mm; padding:0 4mm; font-size:6.8pt; white-space:nowrap; }
+  footer b{ font-family:var(--font-head); font-weight:600; }
+  footer .y{ color:var(--yellow); }
+  @media screen{ body{ background:#e5e7eb; padding:10mm 0; } .page{ margin:0 auto; box-shadow:0 2mm 8mm rgba(0,0,0,.2); } }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="topbar"></div>
+  <header>
+    <img class="cate" src="../assets/cate-logo.png" alt="CATE">
+    <div class="ttl">
+      <h1>Exhibition Visitor Registration</h1>
+      <div class="ar ar-t">استمارة تسجيل زائر المعرض</div>
+      <div class="sub">CATE – Compressed Air Technology Egypt &nbsp;·&nbsp; Atlas Copco Authorized Distributor</div>
+    </div>
+    <img class="ac" src="../assets/atlas-copco-logo.png" alt="Atlas Copco">
+  </header>
+  <div class="yellow"></div>
+
+  <div class="meta">
+    <div class="m"><small>Date · التاريخ</small><div class="w"><span>&nbsp;&nbsp;&nbsp;&nbsp;/&nbsp;&nbsp;&nbsp;&nbsp;/ 2026</span></div></div>
+    <div class="m"><small>Time · الوقت</small><div class="w"><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:</span></div></div>
+    <div class="m"><small>Engineer · المهندس</small><div class="w"></div></div>
+  </div>
+
+  <main>
+    <div class="row">
+      <div class="f">
+        <label>Customer Name <span class="req">*</span><span class="arl">اسم العميل</span></label>
+        <div class="box line"></div>
+      </div>
+    </div>
+
+    <div class="row c2">
+      <div class="f">
+        <label>Title <span class="opt">(Job title)</span><span class="arl">الوظيفة</span></label>
+        <div class="box line sm"></div>
+      </div>
+      <div class="f">
+        <label>Company <span class="req">*</span><span class="arl">الشركة</span></label>
+        <div class="box line sm"></div>
+      </div>
+    </div>
+
+    <div class="row c2">
+      <div class="f">
+        <label>Phone No. <span class="req">*</span><span class="arl">رقم الموبايل</span></label>
+        <div class="box line sm"></div>
+      </div>
+      <div class="f">
+        <label>Email <span class="opt">(optional)</span><span class="arl">الإيميل</span></label>
+        <div class="box line sm"></div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="f">
+        <label>Industry <span class="opt">(optional)</span><span class="arl">مجال الشركة</span></label>
+        <div class="box line sm"></div>
+        <div class="hintrow">Food &amp; Beverage · Pharmaceutical · Textile · Plastics &amp; Packaging · Chemicals · Automotive · Cement &amp; Building Materials · Oil &amp; Gas · Steel &amp; Metals · Electronics · Paper &amp; Printing · Glass · Other</div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="f">
+        <label>Area <span class="req">*</span><span class="arl">المنطقة</span></label>
+        <div class="chk grid4">
+          <div class="o"><i></i>6th of October <span class="arx">٦ أكتوبر</span></div>
+          <div class="o"><i></i>10th of Ramadan <span class="arx">العاشر</span></div>
+          <div class="o"><i></i>Sadat City <span class="arx">مدينة السادات</span></div>
+          <div class="o oth"><i></i>Other <span class="wl"></span><span class="arx">أخرى</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="f">
+        <label>Interest <span class="req">*</span><span class="opt">(tick all that apply)</span><span class="arl">الاهتمام</span></label>
+        <div class="chk grid4">
+          <div class="o"><i></i>Compressors <span class="arx">ضواغط هواء</span></div>
+          <div class="o"><i></i>Vacuum <span class="arx">فاكيوم</span></div>
+          <div class="o"><i></i>Gas generator <span class="arx">مولدات غاز</span></div>
+          <div class="o"><i></i>E-Air <span class="arx">ضواغط متنقلة</span></div>
+          <div class="o"><i></i>High pressure <span class="arx">ضغط عالي</span></div>
+          <div class="o"><i></i>After sales <span class="arx">ما بعد البيع</span></div>
+          <div class="o"><i></i>Installation <span class="arx">تركيبات</span></div>
+          <div class="o oth"><i></i>Other <span class="wl"></span><span class="arx">أخرى</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row" style="flex:1;display:flex">
+      <div class="f" style="flex:1">
+        <label>Notes <span class="opt">(optional – model, kW, timing, anything useful)</span><span class="arl">ملاحظات</span></label>
+        <div class="notes"><div></div><div></div><div></div><div></div><div></div><div></div></div>
+      </div>
+    </div>
+
+    <div class="office">
+      <span class="t">Office use only</span>
+      <span class="o">Code: <i></i>V &nbsp;<i></i>I &nbsp;<i></i>C</span>
+      <span class="o"><i></i> Entered in app</span>
+      <span class="o"><i></i> Called</span>
+      <span class="o"><i></i> Done</span>
+      <span class="o">Follow-up due:</span><span class="w"></span>
+    </div>
+  </main>
+
+  <footer>
+    <span><b>CATE</b> · Compressed Air Technology Egypt · Atlas Copco Distributor</span>
+    <span><span class="y">■</span> Hand this sheet to the counter engineer the same day.</span>
+  </footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>CATE – Exhibition Visitor Registration Form (A4)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Inter:wght@400;500;600&family=Cairo:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  /* Same brand tokens as the app (cate-eg.com) */
+  :root{
+    --brand:#006F8F; --cyan:#0098C8; --navy:#001F2B; --slate:#1E293B; --muted:#64748B;
+    --line:#CBD5E1; --light:#F1F8FA; --yellow:#FFD100;
+    --hot:#B91C1C;
+    --font-head:'Outfit',sans-serif; --font-body:'Inter',sans-serif; --font-ar:'Cairo',sans-serif;
+  }
+  @page{ size:A4 portrait; margin:0; }
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html,body{ background:#fff; }
+  body{ font-family:var(--font-body); color:var(--slate); font-size:10.5pt; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  .page{ width:210mm; height:297mm; padding:11mm 11mm 20mm; position:relative; overflow:hidden; display:flex; flex-direction:column; }
+  .ar{ font-family:var(--font-ar); direction:rtl; }
+
+  /* ---- header ---- */
+  .topbar{ height:3.5mm; background:var(--brand); border-radius:1.2mm 1.2mm 0 0; }
+  header{ display:grid; grid-template-columns:34mm minmax(0,1fr) 34mm; align-items:center; gap:5mm; padding:3.5mm 2mm 2.5mm; }
+  header img.cate{ height:15mm; width:auto; }
+  header img.ac{ height:10.5mm; width:auto; justify-self:end; }
+  header .ttl{ text-align:center; min-width:0; }
+  header h1{ font-family:var(--font-head); font-weight:800; font-size:16pt; white-space:nowrap; color:var(--brand); letter-spacing:-.01em; line-height:1.1; }
+  header .sub{ font-size:7.5pt; color:var(--muted); margin-top:1.2mm; white-space:nowrap; }
+  header .ar-t{ font-size:11pt; font-weight:700; color:var(--navy); margin-top:.8mm; }
+  .yellow{ height:1.6mm; background:var(--yellow); margin:0; border-radius:1mm; }
+
+  /* ---- meta strip ---- */
+  .meta{ display:grid; grid-template-columns:1.1fr .9fr 2fr; gap:3mm; padding:3mm 0 0; }
+  .meta .m{ background:var(--light); border-radius:2mm; padding:1.8mm 3mm 2.2mm; }
+  .meta .m small{ display:block; font-family:var(--font-head); font-weight:600; font-size:7pt; color:var(--muted); text-transform:uppercase; letter-spacing:.06em; }
+  .meta .m .w{ height:6.5mm; border-bottom:.4mm solid var(--brand); margin-top:1mm; display:flex; align-items:flex-end; font-size:9pt; color:var(--muted); }
+  .meta .m .w span{ letter-spacing:.15em; }
+
+  /* ---- form ---- */
+  main{ padding:3mm 0 0; flex:1; display:flex; flex-direction:column; gap:2.6mm; }
+  .row{ display:grid; gap:4mm; }
+  .c2{ grid-template-columns:1fr 1fr; }
+  .f{ display:flex; flex-direction:column; }
+  label{ font-family:var(--font-head); font-weight:600; font-size:9pt; color:var(--navy); display:flex; align-items:baseline; gap:1.5mm; margin-bottom:1.2mm; }
+  label .req{ color:var(--hot); font-weight:800; }
+  label .opt{ font-family:var(--font-body); font-weight:400; font-size:7.5pt; color:var(--muted); }
+  label .arl{ margin-inline-start:auto; font-family:var(--font-ar); font-weight:500; font-size:8pt; color:var(--muted); direction:rtl; }
+  .box{ border:.35mm solid var(--line); border-radius:2mm; background:#fff; }
+  .line{ height:9.5mm; }                                  /* single writing line */
+  .line.sm{ height:8.8mm; }
+  .hintrow{ font-size:7.5pt; color:var(--muted); margin-top:1mm; }
+
+  /* checkboxes */
+  .chk{ display:flex; gap:2.5mm; }
+  .chk .o{ flex:1; min-width:0; display:flex; align-items:center; gap:2mm; border:.35mm solid var(--line); border-radius:2mm; padding:2mm 2.2mm; font-weight:500; font-size:8.6pt; background:#fff; white-space:nowrap; }
+  .chk .o i{ width:5.2mm; height:5.2mm; border:.45mm solid var(--brand); border-radius:1.2mm; flex:none; background:#fff; }
+  .chk.grid4{ display:grid; grid-template-columns:repeat(4,1fr); }
+  .chk .o .wl{ flex:1; min-width:12mm; border-bottom:.35mm solid var(--brand); height:4.5mm; margin:0 1.5mm; }
+  .chk .o.oth .arx{ margin-inline-start:0; }
+  .chk .o .arx{ margin-inline-start:auto; font-family:var(--font-ar); font-size:7pt; color:var(--muted); direction:rtl; }
+
+
+  /* notes */
+  .notes{ flex:1; min-height:24mm; border:.35mm solid var(--line); border-radius:2mm; display:flex; flex-direction:column; padding:0 3mm; }
+  .notes div{ flex:1; border-bottom:.25mm solid var(--line); }
+  .notes div:last-child{ border-bottom:0; }
+
+  /* office use */
+  .office{ margin-top:1mm; border:.35mm dashed var(--brand); border-radius:2mm; padding:2.2mm 3.5mm; display:flex; align-items:center; gap:5mm; background:var(--light); }
+  .office .t{ font-family:var(--font-head); font-weight:700; font-size:8pt; color:var(--brand); text-transform:uppercase; letter-spacing:.06em; white-space:nowrap; }
+  .office .o{ display:flex; align-items:center; gap:1.6mm; font-size:8.5pt; color:var(--slate); white-space:nowrap; }
+  .office .o i{ width:4.2mm; height:4.2mm; border:.4mm solid var(--brand); border-radius:1mm; background:#fff; }
+  .office .w{ flex:1; border-bottom:.35mm solid var(--brand); height:5mm; }
+
+  /* footer */
+  footer{ position:absolute; left:11mm; right:11mm; bottom:11mm; height:7.5mm; border-radius:0 0 1.5mm 1.5mm; background:var(--navy); color:#fff; display:flex; align-items:center; justify-content:space-between; gap:5mm; padding:0 4mm; font-size:6.8pt; white-space:nowrap; }
+  footer b{ font-family:var(--font-head); font-weight:600; }
+  footer .y{ color:var(--yellow); }
+  @media screen{ body{ background:#e5e7eb; padding:10mm 0; } .page{ margin:0 auto; box-shadow:0 2mm 8mm rgba(0,0,0,.2); } }
+
+  /* careers forms: slightly tighter vertical rhythm */
+  main{ gap:2mm; }
+  label{ margin-bottom:.9mm; }
+  .line.sm{ height:7.8mm; }
+  .c21{ grid-template-columns:2fr 1fr; }
+  .c3s{ grid-template-columns:1.4fr 1fr 1.1fr; }
+  .cmil{ grid-template-columns:.8fr 1.2fr; }
+  .chk.grid3{ display:grid; grid-template-columns:repeat(3,1fr); }
+  .chk .o{ font-size:9pt; }
+  .chk.mini{ display:grid; grid-template-columns:1.2fr .95fr 1.2fr .65fr; gap:1.5mm; }
+  .chk.mini .o{ font-size:7.8pt; padding:1.8mm 1.5mm; gap:1.4mm; overflow:hidden; }
+  .chk.mini .o i{ width:4.8mm; height:4.8mm; }
+  .dr{ display:grid; grid-template-columns:34mm repeat(3,1fr); gap:2.5mm; margin-bottom:2.5mm; }
+  .dr:last-child{ margin-bottom:0; }
+  .dr .d{ display:flex; align-items:center; gap:2mm; background:#fff; border:.35mm solid var(--line); border-radius:2mm; padding:1.6mm 2.2mm; font-family:var(--font-head); font-weight:700; font-size:9pt; color:var(--navy); white-space:nowrap; }
+  .dr .d i{ width:5.2mm; height:5.2mm; border:.45mm solid var(--brand); border-radius:1.2mm; flex:none; background:#fff; }
+  .dr .o{ display:flex; align-items:center; gap:2mm; border:.35mm solid var(--line); border-radius:2mm; padding:1.6mm 2.2mm; font-weight:500; font-size:9pt; background:#fff; white-space:nowrap; min-width:0; }
+  .dr .o i{ width:5.2mm; height:5.2mm; border:.45mm solid var(--brand); border-radius:1.2mm; flex:none; background:#fff; }
+  .dr .tx{ display:flex; flex-direction:column; line-height:1.15; min-width:0; }
+  .dr .tx small{ font-family:var(--font-ar); font-size:6.8pt; font-weight:500; color:var(--muted); direction:rtl; text-align:left; }
+  .notes{ min-height:18mm; }
+  .sig{ height:7.6mm; border-bottom:.4mm solid var(--brand); }
+  .banner{ display:flex; align-items:center; gap:3.5mm; background:var(--light); border:.35mm solid rgba(0,111,143,.35); border-radius:2mm; padding:2mm 3.5mm; margin-top:2.5mm; }
+  .banner .ic{ width:8mm; height:8mm; border-radius:50%; background:var(--yellow); display:flex; align-items:center; justify-content:center; flex:none; font-family:var(--font-head); font-weight:800; font-size:9pt; color:var(--navy); }
+  .banner b{ font-family:var(--font-head); font-weight:700; font-size:9.5pt; color:var(--brand); display:block; }
+  .banner span{ font-size:8pt; color:var(--slate); }
+  .banner .arb{ margin-inline-start:auto; font-family:var(--font-ar); font-size:8.5pt; font-weight:700; color:var(--navy); direction:rtl; text-align:right; white-space:nowrap; }
+  .meta2{ grid-template-columns:1fr 2fr; }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="topbar"></div>
+  <header>
+    <img class="cate" src="../assets/cate-logo.png" alt="CATE">
+    <div class="ttl">
+      <h1>Job Application Form</h1>
+      <div class="ar ar-t">استمارة التقدم لوظيفة</div>
+      <div class="sub">CATE – Compressed Air Technology Egypt &nbsp;·&nbsp; Atlas Copco Authorized Distributor &nbsp;·&nbsp; Careers</div>
+    </div>
+    <img class="ac" src="../assets/atlas-copco-logo.png" alt="Atlas Copco">
+  </header>
+  <div class="yellow"></div>
+
+  <div class="meta meta2">
+    <div class="m"><small>Date · التاريخ</small><div class="w"><span>&nbsp;&nbsp;&nbsp;&nbsp;/&nbsp;&nbsp;&nbsp;&nbsp;/ 2026</span></div></div>
+    <div class="m"><small>Received by (HR) · المستلم</small><div class="w"></div></div>
+  </div>
+  
+
+  <main>
+    <div class="row"><div class="f"><label>Full Name <span class="req">*</span> <span class="opt">(as in national ID)</span><span class="arl">الاسم بالكامل</span></label><div class="box line"></div></div></div>
+    <div class="row c2"><div class="f"><label>Mobile No. <span class="req">*</span> <span class="opt">(01xxxxxxxxx)</span><span class="arl">رقم الموبايل</span></label><div class="box line sm"></div></div><div class="f"><label>Email <span class="req">*</span><span class="arl">الإيميل</span></label><div class="box line sm"></div></div></div>
+    <div class="row cmil"><div class="f"><label>Date of Birth <span class="req">*</span> <span class="opt">(DD / MM / YYYY)</span><span class="arl">تاريخ الميلاد</span></label><div class="box line sm"></div></div><div class="f">
+      <label>Military Status <span class="req">*</span><span class="arl">الموقف من التجنيد</span></label>
+      <div class="chk mini">
+        <div class="o"><i></i>Completed</div>
+        <div class="o"><i></i>Exempt</div>
+        <div class="o"><i></i>Postponed</div>
+        <div class="o"><i></i>N/A</div>
+      </div>
+    </div></div>
+    <div class="row c2"><div class="f"><label>University <span class="req">*</span><span class="arl">الجامعة</span></label><div class="box line sm"></div></div><div class="f"><label>Faculty &amp; Major <span class="req">*</span><span class="arl">الكلية والتخصص</span></label><div class="box line sm"></div></div></div>
+    
+    <div class="row c2"><div class="f"><label>Years of Experience <span class="req">*</span><span class="arl">سنوات الخبرة</span></label><div class="box line sm"></div></div><div class="f"><label>Current / Last Employer &amp; Job Title<span class="arl">الوظيفة الحالية / آخر جهة عمل</span></label><div class="box line sm"></div></div></div>
+    <div class="row c3s"><div class="f"><label>Address / City <span class="req">*</span><span class="arl">العنوان / المدينة</span></label><div class="box line sm"></div></div><div class="f"><label>Available from <span class="req">*</span><span class="arl">متاح للبدء من</span></label><div class="box line sm"></div></div><div class="f"><label>Expected Salary <span class="opt">(optional)</span><span class="arl">الراتب المتوقع</span></label><div class="box line sm"></div></div></div>
+    <div class="row"><div class="f">
+      <label>Target Department &amp; Role <span class="req">*</span><span class="opt">(tick one department and one role)</span><span class="arl">القسم والوظيفة المطلوبة</span></label>
+      <div class="dr">
+        <div class="d"><i></i><span class="tx">Administrative<small>إداري</small></span></div>
+        <div class="o"><i></i><span class="tx">Sales After-market<small>مبيعات ما بعد البيع</small></span></div>
+        <div class="o"><i></i><span class="tx">Sales Machine<small>مبيعات ماكينات</small></span></div>
+        <div class="o"><i></i><span class="tx">Technical Office<small>مكتب فني</small></span></div>
+      </div>
+      <div class="dr">
+        <div class="d"><i></i><span class="tx">Workshop<small>الورشة</small></span></div>
+        <div class="o"><i></i><span class="tx">Mechanical Engineer<small>مهندس ميكانيكا</small></span></div>
+        <div class="o"><i></i><span class="tx">Electrical Engineer<small>مهندس كهرباء</small></span></div>
+        <div class="o"><i></i><span class="tx">Mechatronics Engineer<small>مهندس ميكاترونكس</small></span></div>
+      </div>
+    </div></div>
+    
+    <div class="row"><div class="f">
+      <label>Preferred Branch <span class="req">*</span><span class="arl">الفرع المفضل</span></label>
+      <div class="chk grid3">
+        <div class="o"><i></i>10th of Ramadan <span class="arx">العاشر من رمضان</span></div>
+        <div class="o"><i></i>6th of October <span class="arx">٦ أكتوبر</span></div>
+        <div class="o"><i></i>Sadat City <span class="arx">مدينة السادات</span></div>
+      </div>
+    </div></div>
+
+
+    <div class="row" style="flex:1;display:flex">
+      <div class="f" style="flex:1">
+        <label>Why are you a good fit for CATE? <span class="req">*</span><span class="arl">لماذا أنت مناسب للعمل في CATE؟</span></label>
+        <div class="notes"><div></div><div></div><div></div><div></div></div>
+      </div>
+    </div>
+
+    <div class="row c2">
+      
+      <div class="f"><label>Applicant Signature <span class="req">*</span><span class="opt">(I confirm the above is correct)</span><span class="arl">توقيع المتقدم</span></label><div class="sig"></div></div>
+      <div class="f"><label>Date<span class="arl">التاريخ</span></label><div class="sig"></div></div>
+    </div>
+
+    <div class="office">
+      <span class="t">HR use only</span>
+      <span class="o"><i></i> Received</span>
+      <span class="o"><i></i> Screened</span>
+      <span class="o"><i></i> Technical interview</span>
+      <span class="o"><i></i> Offer</span>
+      <span class="o">Notes:</span><span class="w"></span>
+    </div>
+  </main>
+
+  <footer>
+    <span><b>CATE</b> · Compressed Air Technology Egypt · Atlas Copco Distributor</span>
+    <span><span class="y">■</span> Our HR team will contact shortlisted candidates.</span>
+  </footer>
+</div>
+</body>
+</html>
